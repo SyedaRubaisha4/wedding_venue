@@ -501,6 +501,12 @@ export default function App() {
         }
         html {
           scroll-behavior: smooth;
+          -webkit-text-size-adjust: 100%;
+        }
+        body {
+          margin: 0;
+          min-width: 0;
+          overflow-x: hidden;
         }
         @keyframes slowKenBurns {
           0% { transform: scale(1.02) translate3d(0, 0, 0); }
@@ -512,6 +518,35 @@ export default function App() {
         }
         .writing-vertical {
           writing-mode: vertical-rl;
+        }
+        @media (max-width: 639px) {
+          input,
+          select,
+          textarea {
+            font-size: 16px !important;
+          }
+          section[id] {
+            scroll-margin-top: 72px;
+          }
+        }
+        @media (max-width: 374px) {
+          .mobile-header-inner {
+            padding-left: 1rem;
+            padding-right: 1rem;
+          }
+          .mobile-brand-title {
+            font-size: 1.05rem;
+            letter-spacing: 0.14em;
+          }
+          .mobile-brand-subtitle {
+            letter-spacing: 0.24em;
+          }
+          .mobile-menu-overlay {
+            padding: 1.25rem;
+          }
+          .mobile-contact-card {
+            padding: 1.25rem;
+          }
         }
       `}</style>
 
@@ -525,18 +560,18 @@ export default function App() {
             : 'bg-transparent text-white py-6 md:py-8'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="mobile-header-inner max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
           {/* Left: Brand Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="text-left group focus:outline-none"
             aria-label="The Ivory Estate Home"
           >
-            <span className="font-serif-editorial text-xl sm:text-2xl md:text-[26px] tracking-[0.22em] font-normal block uppercase">
+            <span className="mobile-brand-title font-serif-editorial text-xl sm:text-2xl md:text-[26px] tracking-[0.22em] font-normal block uppercase">
               THE IVORY ESTATE
             </span>
             <span
-              className={`font-sans-editorial text-[9px] tracking-[0.34em] uppercase block mt-0.5 transition-colors duration-500 ${
+              className={`mobile-brand-subtitle font-sans-editorial text-[9px] tracking-[0.34em] uppercase block mt-0.5 transition-colors duration-500 ${
                 isScrolled ? 'text-[#454A3D]' : 'text-white/75'
               }`}
             >
@@ -605,7 +640,7 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45 }}
-            className="fixed inset-0 z-[60] bg-[#242424] text-[#F8F5EF] flex flex-col justify-between p-8 sm:p-12"
+            className="mobile-menu-overlay fixed inset-0 z-[60] bg-[#242424] text-[#F8F5EF] flex flex-col justify-between p-6 sm:p-12 overflow-y-auto overscroll-contain"
           >
             <div className="flex items-center justify-between border-b border-white/15 pb-6">
               <div>
@@ -625,7 +660,7 @@ export default function App() {
               </button>
             </div>
 
-            <nav className="flex flex-col space-y-6 my-auto py-8">
+            <nav className="flex flex-col space-y-4 sm:space-y-6 my-auto py-6 sm:py-8">
               {[
                 { label: 'Weddings', sub: 'Mehndi • Nikah • Baraat • Walima', id: 'weddings' },
                 { label: 'Experiences', sub: 'Hospitality & Floral Artistry', id: 'experiences' },
@@ -640,7 +675,7 @@ export default function App() {
                   onClick={() => scrollToSection(link.id)}
                   className="text-left group"
                 >
-                  <span className="font-serif-editorial text-4xl sm:text-5xl font-light tracking-wide block group-hover:text-[#C6A87C] transition-colors">
+                  <span className="font-serif-editorial text-3xl sm:text-5xl font-light tracking-wide block group-hover:text-[#C6A87C] transition-colors">
                     {link.label}
                   </span>
                   <span className="font-sans-editorial text-[10px] tracking-[0.25em] uppercase text-white/50 block mt-1">
@@ -670,7 +705,7 @@ export default function App() {
          ==================================================================== */}
       <section
         ref={heroRef}
-        className="relative h-screen min-h-[700px] w-full overflow-hidden flex items-center justify-center bg-[#242424]"
+        className="relative h-[100svh] min-h-[620px] w-full overflow-hidden flex items-center justify-center bg-[#242424]"
       >
         {/* Cinematic Video Background Layer (Autoplay, Muted, Loop, Object-Cover with Fallback) */}
         <motion.div
@@ -688,7 +723,7 @@ export default function App() {
               onLoadedMetadata={(event) => {
                 event.currentTarget.playbackRate = 0.75;
               }}
-              className="w-full h-full object-contain object-center"
+              className="w-full h-full object-cover object-center"
             >
               {HERO_VIDEO_SOURCES.map((src) => (
                 <source key={src} src={src} type="video/mp4" />
@@ -723,7 +758,7 @@ export default function App() {
         {/* Hero Center / Lower-Center Narrative */}
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-20 max-w-4xl mx-auto px-6 text-center text-white mt-12"
+          className="relative z-20 max-w-4xl mx-auto px-6 text-center text-white mt-8 sm:mt-12"
         >
           <motion.p
             initial={{ opacity: 0, y: 18 }}
@@ -738,7 +773,7 @@ export default function App() {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif-editorial text-4xl sm:text-6xl md:text-7xl lg:text-[78px] font-light leading-[1.06] tracking-[-0.01em] mb-7"
+            className="font-serif-editorial text-[clamp(2.25rem,11vw,3.25rem)] sm:text-6xl md:text-7xl lg:text-[78px] font-light leading-[1.06] tracking-[-0.01em] mb-6 sm:mb-7"
           >
             A Celebration of Love, Tradition &amp; Timeless Beauty
           </motion.h1>
@@ -747,7 +782,7 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.65 }}
-            className="font-sans-editorial text-xs sm:text-sm md:text-[15px] font-light leading-[1.85] text-white/85 max-w-2xl mx-auto mb-10 tracking-wide"
+            className="font-sans-editorial text-xs sm:text-sm md:text-[15px] font-light leading-[1.85] text-white/85 max-w-2xl mx-auto mb-7 sm:mb-10 tracking-wide"
           >
             A remarkable setting for the moments that bring families together and turn
             your wedding story into something unforgettable.
@@ -757,7 +792,7 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.85 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6"
           >
             <button
               onClick={() => scrollToSection('gallery')}
@@ -1515,7 +1550,7 @@ export default function App() {
           {/* Right Column: Editorial Inquiry Form */}
           <div className="lg:col-span-7">
             <EditorialReveal delay={0.15}>
-              <div className="bg-white border border-[#E8DFD2] p-8 sm:p-12 shadow-[0_20px_50px_rgba(36,36,36,0.04)]">
+              <div className="mobile-contact-card bg-white border border-[#E8DFD2] p-8 sm:p-12 shadow-[0_20px_50px_rgba(36,36,36,0.04)]">
                 {formStatus === 'submitted' ? (
                   <motion.div
                     initial={{ opacity: 0, y: 12 }}
