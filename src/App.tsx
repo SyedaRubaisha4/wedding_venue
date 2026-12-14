@@ -28,12 +28,11 @@ import {
  * DESIGN SYSTEM & EDITORIAL PHOTOGRAPHY CURATION
  * Brand: THE IVORY ESTATE
  * Palette:
- * - Warm Ivory: #F8F5EF
- * - Soft Beige: #E8DFD2
- * - Champagne:  #C6A87C
- * - Deep Olive: #454A3D
- * - Charcoal:   #242424
- * - Pure White: #FFFFFF
+ * - Primary Ivory: #F3EBDD
+ * - Alternate Ivory: #E7D8C2
+ * - Champagne Gold: #C6A66B
+ * - Midnight Navy: #263B4A
+ * - Lighter Navy: #3A5062
  * ============================================================================
  */
 
@@ -488,7 +487,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F5EF] text-[#242424] selection:bg-[#C6A87C]/30 selection:text-[#242424] overflow-x-hidden">
+    <div className="min-h-screen bg-[#F3EBDD] text-[#263B4A] selection:bg-[#C6A66B]/30 selection:text-[#263B4A] overflow-x-hidden">
       {/* Google Fonts Import for Cormorant Garamond & Montserrat */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
@@ -556,8 +555,8 @@ export default function App() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
           isScrolled
-            ? 'bg-[#F8F5EF]/95 backdrop-blur-md text-[#242424] py-4 shadow-[0_4px_30px_rgba(36,36,36,0.05)] border-b border-[#E8DFD2]'
-            : 'bg-transparent text-white py-6 md:py-8'
+            ? 'bg-[#F3EBDD]/95 backdrop-blur-md text-[#263B4A] py-4 shadow-[0_4px_30px_rgba(38,59,74,0.05)] border-b border-[#E7D8C2]'
+            : 'bg-transparent text-[#F3EBDD] py-6 md:py-8'
         }`}
       >
         <div className="mobile-header-inner max-w-[1440px] mx-auto px-6 md:px-12 flex items-center justify-between">
@@ -572,7 +571,7 @@ export default function App() {
             </span>
             <span
               className={`mobile-brand-subtitle font-sans-editorial text-[9px] tracking-[0.34em] uppercase block mt-0.5 transition-colors duration-500 ${
-                isScrolled ? 'text-[#454A3D]' : 'text-white/75'
+                isScrolled ? 'text-[#263B4A]' : 'text-[#F3EBDD]/75'
               }`}
             >
               Weddings &amp; Celebrations
@@ -594,7 +593,7 @@ export default function App() {
                 {item.label}
                 <span
                   className={`absolute bottom-0 left-0 w-0 h-[1px] transition-all duration-500 group-hover:w-full ${
-                    isScrolled ? 'bg-[#C6A87C]' : 'bg-white'
+                    isScrolled ? 'bg-[#C6A66B]' : 'bg-[#F3EBDD]'
                   }`}
                 />
               </button>
@@ -613,8 +612,8 @@ export default function App() {
               onClick={() => scrollToSection('contact')}
               className={`font-sans-editorial text-[11px] uppercase tracking-[0.22em] px-6 py-3 border transition-all duration-500 ${
                 isScrolled
-                  ? 'border-[#454A3D] bg-[#454A3D] text-[#F8F5EF] hover:bg-transparent hover:text-[#242424]'
-                  : 'border-white/80 text-white hover:bg-white hover:text-[#242424]'
+                  ? 'border-[#263B4A] bg-[#263B4A] text-[#F3EBDD] hover:bg-[#3A5062] hover:border-[#3A5062]'
+                  : 'border-[#C6A66B] text-[#C6A66B] hover:bg-[#C6A66B] hover:text-[#263B4A]'
               }`}
             >
               ENQUIRE NOW
@@ -640,20 +639,20 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45 }}
-            className="mobile-menu-overlay fixed inset-0 z-[60] bg-[#242424] text-[#F8F5EF] flex flex-col justify-between p-6 sm:p-12 overflow-y-auto overscroll-contain"
+            className="mobile-menu-overlay fixed inset-0 z-[60] bg-[#263B4A] text-[#F3EBDD] flex flex-col justify-between p-6 sm:p-12 overflow-y-auto overscroll-contain"
           >
-            <div className="flex items-center justify-between border-b border-white/15 pb-6">
+            <div className="flex items-center justify-between border-b border-[#F3EBDD]/15 pb-6">
               <div>
                 <p className="font-serif-editorial text-xl tracking-[0.22em] uppercase">
                   THE IVORY ESTATE
                 </p>
-                <p className="font-sans-editorial text-[9px] tracking-[0.3em] uppercase text-[#C6A87C] mt-1">
+                <p className="font-sans-editorial text-[9px] tracking-[0.3em] uppercase text-[#C6A66B] mt-1">
                   Luxury Muslim Wedding Destination
                 </p>
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-white/80 hover:text-white"
+                className="p-2 text-[#F3EBDD]/80 hover:text-[#F3EBDD]"
                 aria-label="Close Navigation Menu"
               >
                 <X className="w-7 h-7 stroke-[1.25]" />
@@ -675,24 +674,24 @@ export default function App() {
                   onClick={() => scrollToSection(link.id)}
                   className="text-left group"
                 >
-                  <span className="font-serif-editorial text-3xl sm:text-5xl font-light tracking-wide block group-hover:text-[#C6A87C] transition-colors">
+                  <span className="font-serif-editorial text-3xl sm:text-5xl font-light tracking-wide block group-hover:text-[#C6A66B] transition-colors">
                     {link.label}
                   </span>
-                  <span className="font-sans-editorial text-[10px] tracking-[0.25em] uppercase text-white/50 block mt-1">
+                  <span className="font-sans-editorial text-[10px] tracking-[0.25em] uppercase text-[#F3EBDD]/50 block mt-1">
                     {link.sub}
                   </span>
                 </motion.button>
               ))}
             </nav>
 
-            <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pt-6 border-t border-[#F3EBDD]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <button
                 onClick={() => scrollToSection('contact')}
-                className="w-full sm:w-auto font-sans-editorial text-xs uppercase tracking-[0.24em] bg-[#C6A87C] text-[#242424] font-medium px-8 py-4 text-center hover:bg-[#F8F5EF] transition-colors"
+                className="w-full sm:w-auto font-sans-editorial text-xs uppercase tracking-[0.24em] bg-[#263B4A] border border-[#C6A66B] text-[#F3EBDD] font-medium px-8 py-4 text-center hover:bg-[#C6A66B] hover:text-[#263B4A] transition-colors"
               >
                 ENQUIRE NOW
               </button>
-              <p className="font-sans-editorial text-[10px] tracking-[0.22em] uppercase text-white/60">
+              <p className="font-sans-editorial text-[10px] tracking-[0.22em] uppercase text-[#F3EBDD]/60">
                 Private Consultations By Appointment
               </p>
             </div>
@@ -705,7 +704,7 @@ export default function App() {
          ==================================================================== */}
       <section
         ref={heroRef}
-        className="relative h-[100svh] min-h-[620px] w-full overflow-hidden flex items-center justify-center bg-[#242424]"
+        className="relative h-[100svh] min-h-[620px] w-full overflow-hidden flex items-center justify-center bg-[#263B4A]"
       >
         {/* Cinematic Video Background Layer (Autoplay, Muted, Loop, Object-Cover with Fallback) */}
         <motion.div
@@ -738,19 +737,19 @@ export default function App() {
           )}
           {/* Layered editorial vignette & warm tone gradient for readability */}
           <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70" />
-          <div className="absolute inset-0 bg-[#242424]/25" />
+          <div className="absolute inset-0 bg-[#263B4A]/25" />
         </motion.div>
 
         {/* Side Vertical Editorial Label */}
         <div className="hidden md:flex fixed-side-label absolute left-8 lg:left-12 top-1/2 -translate-y-1/2 z-20 items-center">
-          <span className="writing-vertical rotate-180 font-sans-editorial text-[10px] tracking-[0.35em] uppercase text-white/75">
+          <span className="writing-vertical rotate-180 font-sans-editorial text-[10px] tracking-[0.35em] uppercase text-[#F3EBDD]/75">
             WEDDINGS &nbsp;|&nbsp; THE IVORY ESTATE
           </span>
         </div>
 
         {/* Right Subtle Scroll Line */}
         <div className="hidden md:flex absolute right-8 lg:right-12 top-1/2 -translate-y-1/2 z-20 flex-col items-center space-y-4">
-          <span className="writing-vertical font-sans-editorial text-[9px] tracking-[0.32em] uppercase text-white/65">
+          <span className="writing-vertical font-sans-editorial text-[9px] tracking-[0.32em] uppercase text-[#F3EBDD]/65">
             EST. HERITAGE SANCTUARY
           </span>
         </div>
@@ -758,13 +757,13 @@ export default function App() {
         {/* Hero Center / Lower-Center Narrative */}
         <motion.div
           style={{ opacity: heroOpacity }}
-          className="relative z-20 max-w-4xl mx-auto px-6 text-center text-white mt-8 sm:mt-12"
+          className="relative z-20 max-w-4xl mx-auto px-6 text-center text-[#F3EBDD] mt-8 sm:mt-12"
         >
           <motion.p
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.2 }}
-            className="font-sans-editorial text-[11px] sm:text-xs tracking-[0.36em] uppercase text-[#E8DFD2] mb-6"
+            className="font-sans-editorial text-[11px] sm:text-xs tracking-[0.36em] uppercase text-[#E7D8C2] mb-6"
           >
             THE ART OF CELEBRATION
           </motion.p>
@@ -782,7 +781,7 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.65 }}
-            className="font-sans-editorial text-xs sm:text-sm md:text-[15px] font-light leading-[1.85] text-white/85 max-w-2xl mx-auto mb-7 sm:mb-10 tracking-wide"
+            className="font-sans-editorial text-xs sm:text-sm md:text-[15px] font-light leading-[1.85] text-[#F3EBDD]/85 max-w-2xl mx-auto mb-7 sm:mb-10 tracking-wide"
           >
             A remarkable setting for the moments that bring families together and turn
             your wedding story into something unforgettable.
@@ -796,13 +795,13 @@ export default function App() {
           >
             <button
               onClick={() => scrollToSection('gallery')}
-              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 border border-white text-white hover:bg-white hover:text-[#242424] transition-all duration-500"
+              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 border border-[#C6A66B] text-[#C6A66B] hover:bg-[#C6A66B] hover:text-[#263B4A] transition-all duration-500"
             >
               EXPLORE THE GALLERY
             </button>
             <button
               onClick={() => scrollToSection('contact')}
-              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 bg-[#C6A87C] border border-[#C6A87C] text-[#242424] font-medium hover:bg-transparent hover:text-white hover:border-white transition-all duration-500"
+              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 bg-[#263B4A] border border-[#C6A66B] text-[#F3EBDD] font-medium hover:bg-[#C6A66B] hover:text-[#263B4A] transition-all duration-500"
             >
               PLAN YOUR CELEBRATION
             </button>
@@ -816,7 +815,7 @@ export default function App() {
           transition={{ delay: 1.2, duration: 1 }}
           onClick={() => scrollToSection('introduction')}
           aria-label="Scroll to Introduction"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center space-y-2 text-white/80 hover:text-white transition-colors"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center space-y-2 text-[#F3EBDD]/80 hover:text-[#F3EBDD] transition-colors"
         >
           <span className="font-sans-editorial text-[9px] tracking-[0.32em] uppercase">
             Scroll
@@ -840,20 +839,20 @@ export default function App() {
           {/* Left Column: Narrative */}
           <div className="lg:col-span-6 lg:pr-8">
             <EditorialReveal>
-              <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#454A3D] mb-5">
+              <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#263B4A] mb-5">
                 WELCOME TO THE IVORY ESTATE
               </p>
-              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.12] text-[#242424] mb-8">
+              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.12] text-[#263B4A] mb-8">
                 A Place Where Every Love Story Belongs
               </h2>
-              <div className="w-16 h-[1px] bg-[#C6A87C] mb-8" />
-              <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.95] text-[#242424]/80 mb-6">
+              <div className="w-16 h-[1px] bg-[#C6A66B] mb-8" />
+              <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.95] text-[#263B4A]/80 mb-6">
                 At The Ivory Estate, weddings are more than celebrations. They are the
                 joining of families, the honoring of traditions, and the beginning of a
                 beautiful new chapter. From intimate Nikah ceremonies to grand wedding
                 receptions, every moment deserves a setting that feels extraordinary.
               </p>
-              <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.95] text-[#242424]/75 mb-10">
+              <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.95] text-[#263B4A]/75 mb-10">
                 Set amidst private cypress terraces, sunlit limestone courtyards, and
                 candlelit architectural halls, our sanctuary is thoughtfully designed for
                 multi-day South Asian and Muslim wedding traditions.
@@ -862,7 +861,7 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-8 pt-2">
                 <button
                   onClick={() => scrollToSection('weddings')}
-                  className="group inline-flex items-center space-x-4 font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 border border-[#242424] text-[#242424] hover:bg-[#242424] hover:text-[#F8F5EF] transition-all duration-500"
+                  className="group inline-flex items-center space-x-4 font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 border border-[#C6A66B] text-[#263B4A] hover:bg-[#263B4A] hover:border-[#263B4A] hover:text-[#F3EBDD] transition-all duration-500"
                 >
                   <span>DISCOVER OUR STORY</span>
                   <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1.5" />
@@ -874,7 +873,7 @@ export default function App() {
           {/* Right Column: Tall Editorial Portrait */}
           <div className="lg:col-span-6">
             <EditorialReveal delay={0.2} className="relative">
-              <div className="relative overflow-hidden aspect-[4/5] bg-[#E8DFD2]">
+              <div className="relative overflow-hidden aspect-[4/5] bg-[#E7D8C2]">
                 <motion.img
                   whileHover={{ scale: 1.03 }}
                   transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
@@ -884,11 +883,11 @@ export default function App() {
                 />
               </div>
               {/* Editorial Caption Overlap */}
-              <div className="hidden sm:block bg-[#F8F5EF] border border-[#E8DFD2] p-6 md:p-8 max-w-xs -mt-16 ml-auto mr-6 relative z-10 shadow-sm">
-                <p className="font-serif-editorial italic text-xl text-[#242424] leading-snug">
+              <div className="hidden sm:block bg-[#F3EBDD] border border-[#E7D8C2] p-6 md:p-8 max-w-xs -mt-16 ml-auto mr-6 relative z-10 shadow-sm">
+                <p className="font-serif-editorial italic text-xl text-[#263B4A] leading-snug">
                   “Where ancestral grace meets serene architectural beauty.”
                 </p>
-                <p className="font-sans-editorial text-[9px] tracking-[0.28em] uppercase text-[#454A3D] mt-3">
+                <p className="font-sans-editorial text-[9px] tracking-[0.28em] uppercase text-[#263B4A] mt-3">
                   THE CYPRESS COLONNADE
                 </p>
               </div>
@@ -902,18 +901,18 @@ export default function App() {
          ==================================================================== */}
       <section
         id="weddings"
-        className="py-24 md:py-36 bg-[#E8DFD2]/45 border-y border-[#E8DFD2]"
+        className="py-24 md:py-36 bg-[#E7D8C2]/45 border-y border-[#E7D8C2]"
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12">
           {/* Section Header */}
           <EditorialReveal className="max-w-3xl mx-auto text-center mb-20 md:mb-28">
-            <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#454A3D] mb-4">
+            <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#263B4A] mb-4">
               FOUR SACRED &amp; JOYFUL CHAPTERS
             </p>
-            <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[60px] font-normal leading-[1.1] text-[#242424] mb-6">
+            <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[60px] font-normal leading-[1.1] text-[#263B4A] mb-6">
               Every Celebration Has Its Own Story
             </h2>
-            <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#242424]/80">
+            <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#263B4A]/80">
               From the joy of Mehndi to the elegance of Nikah and the grandeur of Baraat,
               create a celebration that reflects your traditions, your family, and your
               story.
@@ -936,7 +935,7 @@ export default function App() {
                     }`}
                   >
                     <EditorialReveal>
-                      <div className="relative group overflow-hidden bg-[#E8DFD2]">
+                      <div className="relative group overflow-hidden bg-[#E7D8C2]">
                         <div
                           className={`overflow-hidden ${
                             item.orientation === 'portrait'
@@ -963,28 +962,28 @@ export default function App() {
                     }`}
                   >
                     <EditorialReveal delay={0.15}>
-                      <p className="font-sans-editorial text-[10px] tracking-[0.32em] uppercase text-[#454A3D] mb-3">
+                      <p className="font-sans-editorial text-[10px] tracking-[0.32em] uppercase text-[#263B4A] mb-3">
                         {item.tag}
                       </p>
-                      <h3 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[0.06em] text-[#242424] mb-3">
+                      <h3 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[54px] font-normal tracking-[0.06em] text-[#263B4A] mb-3">
                         {item.title}
                       </h3>
-                      <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#454A3D] mb-6">
+                      <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#263B4A] mb-6">
                         {item.subtitle}
                       </p>
-                      <div className="w-12 h-[1px] bg-[#C6A87C] mb-6" />
-                      <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#242424]/80 mb-8">
+                      <div className="w-12 h-[1px] bg-[#C6A66B] mb-6" />
+                      <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#263B4A]/80 mb-8">
                         {item.description}
                       </p>
 
                       {/* Refined Editorial Bullets */}
-                      <ul className="space-y-3 mb-10 border-t border-[#242424]/10 pt-6">
+                      <ul className="space-y-3 mb-10 border-t border-[#263B4A]/10 pt-6">
                         {item.details.map((detail, dIdx) => (
                           <li
                             key={dIdx}
-                            className="flex items-start space-x-3 font-sans-editorial text-xs sm:text-[13px] font-light text-[#242424]/80"
+                            className="flex items-start space-x-3 font-sans-editorial text-xs sm:text-[13px] font-light text-[#263B4A]/80"
                           >
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#C6A87C] mt-1.5 shrink-0" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#C6A66B] mt-1.5 shrink-0" />
                             <span>{detail}</span>
                           </li>
                         ))}
@@ -992,7 +991,7 @@ export default function App() {
 
                       <button
                         onClick={() => setSelectedCelebrationModal(item)}
-                        className="group inline-flex items-center space-x-4 font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 border border-[#242424] text-[#242424] hover:bg-[#454A3D] hover:border-[#454A3D] hover:text-[#F8F5EF] transition-all duration-500"
+                        className="group inline-flex items-center space-x-4 font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-4 border border-[#C6A66B] text-[#263B4A] hover:bg-[#263B4A] hover:border-[#263B4A] hover:text-[#F3EBDD] transition-all duration-500"
                       >
                         <span>{item.buttonLabel}</span>
                         <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1.5" />
@@ -1022,7 +1021,7 @@ export default function App() {
               exit={{ opacity: 0, y: 24 }}
               transition={{ duration: 0.45 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-[#F8F5EF] text-[#242424] max-w-4xl w-full max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-12 shadow-2xl border border-[#E8DFD2]"
+              className="bg-[#F3EBDD] text-[#263B4A] max-w-4xl w-full max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-12 shadow-2xl border border-[#E7D8C2]"
             >
               <div className="md:col-span-6 relative min-h-[280px] md:min-h-full">
                 <img
@@ -1034,12 +1033,12 @@ export default function App() {
               <div className="md:col-span-6 p-8 sm:p-10 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-sans-editorial text-[10px] tracking-[0.3em] uppercase text-[#454A3D]">
+                    <span className="font-sans-editorial text-[10px] tracking-[0.3em] uppercase text-[#263B4A]">
                       {selectedCelebrationModal.tag}
                     </span>
                     <button
                       onClick={() => setSelectedCelebrationModal(null)}
-                      className="p-1.5 text-[#242424]/70 hover:text-[#242424]"
+                      className="p-1.5 text-[#263B4A]/70 hover:text-[#263B4A]"
                       aria-label="Close modal"
                     >
                       <X className="w-5 h-5" />
@@ -1049,20 +1048,20 @@ export default function App() {
                   <h3 className="font-serif-editorial text-4xl tracking-[0.06em] mb-2">
                     {selectedCelebrationModal.title}
                   </h3>
-                  <p className="font-serif-editorial italic text-xl text-[#454A3D] mb-6">
+                  <p className="font-serif-editorial italic text-xl text-[#263B4A] mb-6">
                     {selectedCelebrationModal.subtitle}
                   </p>
-                  <p className="font-sans-editorial text-sm font-light leading-[1.85] text-[#242424]/80 mb-6">
+                  <p className="font-sans-editorial text-sm font-light leading-[1.85] text-[#263B4A]/80 mb-6">
                     {selectedCelebrationModal.description}
                   </p>
 
-                  <div className="space-y-2.5 border-t border-[#E8DFD2] pt-5 mb-8">
-                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#454A3D] mb-2">
+                  <div className="space-y-2.5 border-t border-[#E7D8C2] pt-5 mb-8">
+                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#263B4A] mb-2">
                       SIGNATURE ESTATE INCLUSIONS
                     </p>
                     {selectedCelebrationModal.details.map((d, i) => (
                       <div key={i} className="flex items-start space-x-2.5 text-xs font-light">
-                        <Check className="w-4 h-4 text-[#C6A87C] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-[#C6A66B] shrink-0 mt-0.5" />
                         <span>{d}</span>
                       </div>
                     ))}
@@ -1073,7 +1072,7 @@ export default function App() {
                   onClick={() =>
                     handleInquireAboutEvent(selectedCelebrationModal.title)
                   }
-                  className="w-full font-sans-editorial text-[11px] uppercase tracking-[0.24em] py-4 bg-[#454A3D] text-[#F8F5EF] hover:bg-[#242424] transition-colors"
+                  className="w-full font-sans-editorial text-[11px] uppercase tracking-[0.24em] py-4 bg-[#263B4A] text-[#F3EBDD] hover:bg-[#3A5062] transition-colors"
                 >
                   INQUIRE ABOUT {selectedCelebrationModal.title}
                 </button>
@@ -1088,17 +1087,17 @@ export default function App() {
          ==================================================================== */}
       <section
         id="gallery"
-        className="pt-24 pb-10 md:pt-36 md:pb-12 bg-[#242424] text-[#F8F5EF]"
+        className="pt-24 pb-10 md:pt-36 md:pb-12 bg-[#263B4A] text-[#F3EBDD]"
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12">
           <EditorialReveal className="text-center max-w-3xl mx-auto mb-14">
-            <p className="font-sans-editorial text-[11px] tracking-[0.34em] uppercase text-[#C6A87C] mb-4">
+            <p className="font-sans-editorial text-[11px] tracking-[0.34em] uppercase text-[#C6A66B] mb-4">
               CURATED EDITORIAL ARCHIVE
             </p>
             <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[60px] font-light leading-[1.1] mb-6">
               Moments Worth Remembering
             </h2>
-            <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.85] text-[#E8DFD2]/80">
+            <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.85] text-[#E7D8C2]/80">
               Every detail, every tradition, every emotion captured in timeless
               photographs.
             </p>
@@ -1112,8 +1111,8 @@ export default function App() {
                 onClick={() => setActiveGalleryFilter(cat)}
                 className={`font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-5 py-2.5 transition-all duration-300 border ${
                   activeGalleryFilter === cat
-                    ? 'border-[#C6A87C] bg-[#C6A87C] text-[#242424] font-medium'
-                    : 'border-white/15 text-white/75 hover:border-white/50 hover:text-white'
+                    ? 'border-[#C6A66B] bg-[#C6A66B] text-[#263B4A] font-medium'
+                    : 'border-[#F3EBDD]/15 text-[#F3EBDD]/75 hover:border-[#F3EBDD]/50 hover:text-[#F3EBDD]'
                 }`}
               >
                 {cat}
@@ -1132,7 +1131,7 @@ export default function App() {
                 transition={{ duration: 0.7, delay: (idx % 3) * 0.1 }}
                 key={photo.id}
                 onClick={() => setLightboxIndex(idx)}
-                className="relative group cursor-pointer overflow-hidden bg-[#1a1a1a]"
+                className="relative group cursor-pointer overflow-hidden bg-[#263B4A]"
               >
                 <img
                   src={photo.src}
@@ -1143,18 +1142,18 @@ export default function App() {
                 {/* Subtle Editorial Hover Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-between p-6">
                   <div className="flex justify-between items-center">
-                    <span className="font-sans-editorial text-[9px] tracking-[0.28em] uppercase text-[#C6A87C] bg-black/50 px-3 py-1">
+                    <span className="font-sans-editorial text-[9px] tracking-[0.28em] uppercase text-[#C6A66B] bg-black/50 px-3 py-1">
                       {photo.category}
                     </span>
-                    <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-white">
+                    <span className="w-9 h-9 rounded-full bg-[#F3EBDD]/15 backdrop-blur-sm flex items-center justify-center text-[#F3EBDD]">
                       <Maximize2 className="w-4 h-4" />
                     </span>
                   </div>
                   <div>
-                    <h4 className="font-serif-editorial text-2xl text-white">
+                    <h4 className="font-serif-editorial text-2xl text-[#F3EBDD]">
                       {photo.title}
                     </h4>
-                    <p className="font-sans-editorial text-xs font-light text-white/75 mt-1">
+                    <p className="font-sans-editorial text-xs font-light text-[#F3EBDD]/75 mt-1">
                       {photo.caption}
                     </p>
                   </div>
@@ -1173,7 +1172,7 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-[80] bg-[#141414]/95 backdrop-blur-md flex flex-col justify-between p-6 sm:p-10 text-[#F8F5EF]"
+            className="fixed inset-0 z-[80] bg-[#263B4A]/95 backdrop-blur-md flex flex-col justify-between p-6 sm:p-10 text-[#F3EBDD]"
             onClick={() => setLightboxIndex(null)}
           >
             {/* Top Bar */}
@@ -1181,13 +1180,13 @@ export default function App() {
               className="flex items-center justify-between max-w-6xl w-full mx-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <span className="font-sans-editorial text-[11px] tracking-[0.28em] uppercase text-[#C6A87C]">
+              <span className="font-sans-editorial text-[11px] tracking-[0.28em] uppercase text-[#C6A66B]">
                 {lightboxIndex + 1} / {filteredGallery.length} &nbsp;—&nbsp;{' '}
                 {filteredGallery[lightboxIndex].category}
               </span>
               <button
                 onClick={() => setLightboxIndex(null)}
-                className="p-2 text-white/80 hover:text-white flex items-center space-x-2 font-sans-editorial text-[11px] tracking-[0.22em] uppercase"
+                className="p-2 text-[#F3EBDD]/80 hover:text-[#F3EBDD] flex items-center space-x-2 font-sans-editorial text-[11px] tracking-[0.22em] uppercase"
                 aria-label="Close Lightbox"
               >
                 <span>CLOSE</span>
@@ -1207,7 +1206,7 @@ export default function App() {
                       filteredGallery.length
                   )
                 }
-                className="absolute left-0 sm:left-4 z-10 p-3 bg-black/50 hover:bg-[#C6A87C] hover:text-[#242424] border border-white/20 transition-colors"
+                className="absolute left-0 sm:left-4 z-10 p-3 bg-black/50 hover:bg-[#C6A66B] hover:text-[#263B4A] border border-[#F3EBDD]/20 transition-colors"
                 aria-label="Previous Photograph"
               >
                 <ChevronLeft className="w-6 h-6" />
@@ -1227,7 +1226,7 @@ export default function App() {
                 onClick={() =>
                   setLightboxIndex((lightboxIndex + 1) % filteredGallery.length)
                 }
-                className="absolute right-0 sm:right-4 z-10 p-3 bg-black/50 hover:bg-[#C6A87C] hover:text-[#242424] border border-white/20 transition-colors"
+                className="absolute right-0 sm:right-4 z-10 p-3 bg-black/50 hover:bg-[#C6A66B] hover:text-[#263B4A] border border-[#F3EBDD]/20 transition-colors"
                 aria-label="Next Photograph"
               >
                 <ChevronRight className="w-6 h-6" />
@@ -1242,7 +1241,7 @@ export default function App() {
               <h4 className="font-serif-editorial text-2xl sm:text-3xl">
                 {filteredGallery[lightboxIndex].title}
               </h4>
-              <p className="font-sans-editorial text-xs sm:text-sm font-light text-white/70 mt-1">
+              <p className="font-sans-editorial text-xs sm:text-sm font-light text-[#F3EBDD]/70 mt-1">
                 {filteredGallery[lightboxIndex].caption}
               </p>
             </div>
@@ -1258,13 +1257,13 @@ export default function App() {
         className="pt-10 pb-24 md:pt-12 md:pb-36 px-6 md:px-12 max-w-[1380px] mx-auto"
       >
         <EditorialReveal className="max-w-3xl mx-auto text-center mb-20 md:mb-28">
-          <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#454A3D] mb-4">
+          <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#263B4A] mb-4">
             TAILORED HOSPITALITY &amp; CRAFT
           </p>
-          <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[58px] font-normal leading-[1.1] text-[#242424] mb-6">
+          <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[58px] font-normal leading-[1.1] text-[#263B4A] mb-6">
             The Details That Make It Yours
           </h2>
-          <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#242424]/80">
+          <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#263B4A]/80">
             Every wedding is unique. We believe the beauty of a celebration lies in the
             details, the atmosphere, and the moments shared.
           </p>
@@ -1284,7 +1283,7 @@ export default function App() {
                   }`}
                 >
                   <EditorialReveal>
-                    <div className="overflow-hidden aspect-[16/11] bg-[#E8DFD2]">
+                    <div className="overflow-hidden aspect-[16/11] bg-[#E7D8C2]">
                       <img
                         src={exp.image}
                         alt={exp.title}
@@ -1301,24 +1300,24 @@ export default function App() {
                 >
                   <EditorialReveal delay={0.15}>
                     <div className="flex items-center space-x-4 mb-4">
-                      <span className="font-serif-editorial italic text-2xl text-[#C6A87C]">
+                      <span className="font-serif-editorial italic text-2xl text-[#C6A66B]">
                         {exp.number}.
                       </span>
-                      <span className="font-sans-editorial text-[10px] tracking-[0.3em] uppercase text-[#454A3D]">
+                      <span className="font-sans-editorial text-[10px] tracking-[0.3em] uppercase text-[#263B4A]">
                         {exp.subtitle}
                       </span>
                     </div>
-                    <h3 className="font-serif-editorial text-3xl sm:text-4xl lg:text-[44px] font-normal leading-[1.15] text-[#242424] mb-6">
+                    <h3 className="font-serif-editorial text-3xl sm:text-4xl lg:text-[44px] font-normal leading-[1.15] text-[#263B4A] mb-6">
                       {exp.title}
                     </h3>
-                    <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#242424]/80 mb-8">
+                    <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#263B4A]/80 mb-8">
                       {exp.description}
                     </p>
                     <div className="flex flex-wrap gap-3">
                       {exp.highlights.map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="font-sans-editorial text-[10px] tracking-[0.2em] uppercase px-4 py-2 bg-[#E8DFD2]/65 text-[#242424]"
+                          className="font-sans-editorial text-[10px] tracking-[0.2em] uppercase px-4 py-2 bg-[#E7D8C2]/65 text-[#263B4A]"
                         >
                           {tag}
                         </span>
@@ -1335,13 +1334,13 @@ export default function App() {
       {/* ====================================================================
           9. TESTIMONIAL SECTION (Minimal Editorial Couple Slider)
          ==================================================================== */}
-      <section className="py-24 md:py-36 bg-[#E8DFD2]/50 border-y border-[#E8DFD2]">
+      <section className="py-24 md:py-36 bg-[#E7D8C2]/50 border-y border-[#E7D8C2]">
         <div className="max-w-[1180px] mx-auto px-6 md:px-12">
           <EditorialReveal className="text-center mb-16">
-            <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#454A3D] mb-4">
+            <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#263B4A] mb-4">
               WORDS FROM OUR COUPLES
             </p>
-            <h2 className="font-serif-editorial text-4xl sm:text-5xl font-normal text-[#242424]">
+            <h2 className="font-serif-editorial text-4xl sm:text-5xl font-normal text-[#263B4A]">
               Love Stories, Beautifully Celebrated
             </h2>
           </EditorialReveal>
@@ -1358,7 +1357,7 @@ export default function App() {
               >
                 {/* Small Editorial Couple Portrait */}
                 <div className="md:col-span-4 flex justify-center">
-                  <div className="w-64 sm:w-72 aspect-[3/4] overflow-hidden bg-[#E8DFD2] shadow-md">
+                  <div className="w-64 sm:w-72 aspect-[3/4] overflow-hidden bg-[#E7D8C2] shadow-md">
                     <img
                       src={TESTIMONIALS[activeTestimonial].image}
                       alt={TESTIMONIALS[activeTestimonial].couple}
@@ -1369,17 +1368,17 @@ export default function App() {
 
                 {/* Large Serif Quotation */}
                 <div className="md:col-span-8 text-center md:text-left">
-                  <span className="font-serif-editorial text-6xl text-[#C6A87C] leading-none block mb-2">
+                  <span className="font-serif-editorial text-6xl text-[#C6A66B] leading-none block mb-2">
                     “
                   </span>
-                  <blockquote className="font-serif-editorial italic text-2xl sm:text-3xl lg:text-[34px] font-normal leading-[1.45] text-[#242424] mb-8">
+                  <blockquote className="font-serif-editorial italic text-2xl sm:text-3xl lg:text-[34px] font-normal leading-[1.45] text-[#263B4A] mb-8">
                     {TESTIMONIALS[activeTestimonial].quote}
                   </blockquote>
-                  <div className="w-12 h-[1px] bg-[#C6A87C] mx-auto md:mx-0 mb-5" />
-                  <p className="font-serif-editorial text-2xl tracking-wide text-[#242424]">
+                  <div className="w-12 h-[1px] bg-[#C6A66B] mx-auto md:mx-0 mb-5" />
+                  <p className="font-serif-editorial text-2xl tracking-wide text-[#263B4A]">
                     {TESTIMONIALS[activeTestimonial].couple}
                   </p>
-                  <p className="font-sans-editorial text-[10px] tracking-[0.28em] uppercase text-[#454A3D] mt-1">
+                  <p className="font-sans-editorial text-[10px] tracking-[0.28em] uppercase text-[#263B4A] mt-1">
                     {TESTIMONIALS[activeTestimonial].ceremony} &nbsp;•&nbsp;{' '}
                     {TESTIMONIALS[activeTestimonial].location}
                   </p>
@@ -1397,8 +1396,8 @@ export default function App() {
                     aria-label={`View testimonial from ${t.couple}`}
                     className={`h-[2px] transition-all duration-500 ${
                       activeTestimonial === index
-                        ? 'w-10 bg-[#242424]'
-                        : 'w-5 bg-[#242424]/25 hover:bg-[#242424]/50'
+                        ? 'w-10 bg-[#263B4A]'
+                        : 'w-5 bg-[#263B4A]/25 hover:bg-[#263B4A]/50'
                     }`}
                   />
                 ))}
@@ -1413,7 +1412,7 @@ export default function App() {
                     )
                   }
                   aria-label="Previous Testimonial"
-                  className="p-3 border border-[#242424]/25 hover:border-[#242424] hover:bg-[#242424] hover:text-[#F8F5EF] transition-colors"
+                  className="p-3 border border-[#263B4A]/25 hover:border-[#263B4A] hover:bg-[#263B4A] hover:text-[#F3EBDD] transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -1424,7 +1423,7 @@ export default function App() {
                     )
                   }
                   aria-label="Next Testimonial"
-                  className="p-3 border border-[#242424]/25 hover:border-[#242424] hover:bg-[#242424] hover:text-[#F8F5EF] transition-colors"
+                  className="p-3 border border-[#263B4A]/25 hover:border-[#263B4A] hover:bg-[#263B4A] hover:text-[#F3EBDD] transition-colors"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -1437,7 +1436,7 @@ export default function App() {
       {/* ====================================================================
           10. FINAL CTA SECTION (Full-Width Cinematic Portrait)
          ==================================================================== */}
-      <section className="relative py-32 md:py-44 px-6 flex items-center justify-center text-center text-white overflow-hidden bg-[#242424]">
+      <section className="relative py-32 md:py-44 px-6 flex items-center justify-center text-center text-[#F3EBDD] overflow-hidden bg-[#263B4A]">
         <video
           autoPlay
           muted
@@ -1456,26 +1455,26 @@ export default function App() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/65" />
 
         <EditorialReveal className="relative z-10 max-w-3xl mx-auto">
-          <p className="font-sans-editorial text-[11px] tracking-[0.34em] uppercase text-[#E8DFD2] mb-5">
+          <p className="font-sans-editorial text-[11px] tracking-[0.34em] uppercase text-[#E7D8C2] mb-5">
             PRIVATE ESTATE TOURS &amp; DATES
           </p>
           <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[64px] font-light leading-[1.08] mb-6">
             Your Story Deserves a Beautiful Beginning
           </h2>
-          <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.85] text-white/85 max-w-xl mx-auto mb-10">
+          <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.85] text-[#F3EBDD]/85 max-w-xl mx-auto mb-10">
             Let us create a celebration that reflects your love, your traditions, and
             your vision.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
             <button
               onClick={() => scrollToSection('contact')}
-              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-9 py-4 bg-[#C6A87C] border border-[#C6A87C] text-[#242424] font-medium hover:bg-white hover:border-white transition-all duration-500"
+              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-9 py-4 bg-[#263B4A] border border-[#C6A66B] text-[#F3EBDD] font-medium hover:bg-[#C6A66B] hover:text-[#263B4A] transition-all duration-500"
             >
               BEGIN PLANNING
             </button>
             <button
               onClick={() => scrollToSection('contact')}
-              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-9 py-4 border border-white text-white hover:bg-white hover:text-[#242424] transition-all duration-500"
+              className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-9 py-4 border border-[#C6A66B] text-[#C6A66B] hover:bg-[#C6A66B] hover:text-[#263B4A] transition-all duration-500"
             >
               CONTACT OUR TEAM
             </button>
@@ -1494,51 +1493,51 @@ export default function App() {
           {/* Left Column: Concierge Invitation */}
           <div className="lg:col-span-5">
             <EditorialReveal>
-              <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#454A3D] mb-4">
+              <p className="font-sans-editorial text-[11px] tracking-[0.32em] uppercase text-[#263B4A] mb-4">
                 INQUIRIES &amp; APPOINTMENTS
               </p>
-              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.1] text-[#242424] mb-6">
+              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[56px] font-normal leading-[1.1] text-[#263B4A] mb-6">
                 Let’s Begin Planning
               </h2>
-              <div className="w-14 h-[1px] bg-[#C6A87C] mb-7" />
-              <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#242424]/80 mb-10">
+              <div className="w-14 h-[1px] bg-[#C6A66B] mb-7" />
+              <p className="font-sans-editorial text-sm sm:text-[15px] font-light leading-[1.9] text-[#263B4A]/80 mb-10">
                 Share the vision for your Mehndi, Nikah, Baraat, or Walima. Our senior
                 wedding directors welcome you and your family for a private tour of
                 The Ivory Estate and a bespoke seasonal proposal.
               </p>
 
-              <div className="space-y-6 border-t border-[#E8DFD2] pt-8">
+              <div className="space-y-6 border-t border-[#E7D8C2] pt-8">
                 <div className="flex items-start space-x-4">
-                  <MapPin className="w-5 h-5 text-[#454A3D] stroke-[1.5] mt-0.5 shrink-0" />
+                  <MapPin className="w-5 h-5 text-[#263B4A] stroke-[1.5] mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#454A3D]">
+                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#263B4A]">
                       ESTATE LOCATION
                     </p>
-                    <p className="font-serif-editorial text-xl text-[#242424] mt-0.5">
+                    <p className="font-serif-editorial text-xl text-[#263B4A] mt-0.5">
                       480 Cypress Ridge Road, Heritage Valley
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <Phone className="w-5 h-5 text-[#454A3D] stroke-[1.5] mt-0.5 shrink-0" />
+                  <Phone className="w-5 h-5 text-[#263B4A] stroke-[1.5] mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#454A3D]">
+                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#263B4A]">
                       PRIVATE CONCIERGE
                     </p>
-                    <p className="font-serif-editorial text-xl text-[#242424] mt-0.5">
+                    <p className="font-serif-editorial text-xl text-[#263B4A] mt-0.5">
                       +1 (555) 892-4410
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-4">
-                  <Mail className="w-5 h-5 text-[#454A3D] stroke-[1.5] mt-0.5 shrink-0" />
+                  <Mail className="w-5 h-5 text-[#263B4A] stroke-[1.5] mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#454A3D]">
+                    <p className="font-sans-editorial text-[10px] tracking-[0.26em] uppercase text-[#263B4A]">
                       WEDDING DIRECTORATE
                     </p>
-                    <p className="font-serif-editorial text-xl text-[#242424] mt-0.5">
+                    <p className="font-serif-editorial text-xl text-[#263B4A] mt-0.5">
                       celebrations@theivoryestate.com
                     </p>
                   </div>
@@ -1550,25 +1549,25 @@ export default function App() {
           {/* Right Column: Editorial Inquiry Form */}
           <div className="lg:col-span-7">
             <EditorialReveal delay={0.15}>
-              <div className="mobile-contact-card bg-white border border-[#E8DFD2] p-8 sm:p-12 shadow-[0_20px_50px_rgba(36,36,36,0.04)]">
+              <div className="mobile-contact-card bg-[#E7D8C2] border border-[#C6A66B]/35 p-8 sm:p-12 shadow-[0_20px_50px_rgba(38,59,74,0.04)]">
                 {formStatus === 'submitted' ? (
                   <motion.div
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="py-16 text-center"
                   >
-                    <div className="w-14 h-14 mx-auto mb-6 border border-[#C6A87C] flex items-center justify-center text-[#454A3D]">
+                    <div className="w-14 h-14 mx-auto mb-6 border border-[#C6A66B] flex items-center justify-center text-[#263B4A]">
                       <Check className="w-6 h-6" />
                     </div>
-                    <p className="font-sans-editorial text-[10px] tracking-[0.32em] uppercase text-[#454A3D] mb-3">
+                    <p className="font-sans-editorial text-[10px] tracking-[0.32em] uppercase text-[#263B4A] mb-3">
                       INQUIRY RECEIVED
                     </p>
-                    <h3 className="font-serif-editorial text-3xl sm:text-4xl text-[#242424] mb-4">
+                    <h3 className="font-serif-editorial text-3xl sm:text-4xl text-[#263B4A] mb-4">
                       Thank You, {formData.fullName}
                     </h3>
-                    <p className="font-sans-editorial text-sm font-light leading-[1.85] text-[#242424]/75 max-w-md mx-auto mb-8">
+                    <p className="font-sans-editorial text-sm font-light leading-[1.85] text-[#263B4A]/75 max-w-md mx-auto mb-8">
                       Our wedding director has received your inquiry for your{' '}
-                      <span className="font-medium text-[#242424]">
+                      <span className="font-medium text-[#263B4A]">
                         {formData.eventType}
                       </span>{' '}
                       celebration and will contact you within 24 hours to arrange your
@@ -1587,7 +1586,7 @@ export default function App() {
                           message: '',
                         });
                       }}
-                      className="font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-3.5 border border-[#242424] text-[#242424] hover:bg-[#242424] hover:text-[#F8F5EF] transition-colors"
+                      className="font-sans-editorial text-[11px] uppercase tracking-[0.24em] px-8 py-3.5 border border-[#C6A66B] text-[#263B4A] hover:bg-[#263B4A] hover:border-[#263B4A] hover:text-[#F3EBDD] transition-colors"
                     >
                       SUBMIT ANOTHER INQUIRY
                     </button>
@@ -1597,7 +1596,7 @@ export default function App() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
                       {/* Full Name */}
                       <div>
-                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#454A3D] mb-2">
+                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#263B4A] mb-2">
                           Full Name *
                         </label>
                         <input
@@ -1607,7 +1606,7 @@ export default function App() {
                             setFormData({ ...formData, fullName: e.target.value })
                           }
                           placeholder="e.g. Ayesha & Zain Malik"
-                          className="w-full bg-transparent border-b border-[#242424]/25 focus:border-[#242424] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
+                          className="w-full bg-transparent border-b border-[#263B4A]/25 focus:border-[#263B4A] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
                         />
                         {formErrors.fullName && (
                           <p className="font-sans-editorial text-[11px] text-red-700 mt-1.5">
@@ -1618,7 +1617,7 @@ export default function App() {
 
                       {/* Email Address */}
                       <div>
-                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#454A3D] mb-2">
+                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#263B4A] mb-2">
                           Email Address *
                         </label>
                         <input
@@ -1628,7 +1627,7 @@ export default function App() {
                             setFormData({ ...formData, email: e.target.value })
                           }
                           placeholder="couple@example.com"
-                          className="w-full bg-transparent border-b border-[#242424]/25 focus:border-[#242424] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
+                          className="w-full bg-transparent border-b border-[#263B4A]/25 focus:border-[#263B4A] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
                         />
                         {formErrors.email && (
                           <p className="font-sans-editorial text-[11px] text-red-700 mt-1.5">
@@ -1641,7 +1640,7 @@ export default function App() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
                       {/* Phone Number */}
                       <div>
-                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#454A3D] mb-2">
+                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#263B4A] mb-2">
                           Phone Number *
                         </label>
                         <input
@@ -1651,7 +1650,7 @@ export default function App() {
                             setFormData({ ...formData, phone: e.target.value })
                           }
                           placeholder="+1 (555) 000-0000"
-                          className="w-full bg-transparent border-b border-[#242424]/25 focus:border-[#242424] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
+                          className="w-full bg-transparent border-b border-[#263B4A]/25 focus:border-[#263B4A] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
                         />
                         {formErrors.phone && (
                           <p className="font-sans-editorial text-[11px] text-red-700 mt-1.5">
@@ -1662,7 +1661,7 @@ export default function App() {
 
                       {/* Wedding Date */}
                       <div>
-                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#454A3D] mb-2">
+                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#263B4A] mb-2">
                           Preferred Wedding Date *
                         </label>
                         <input
@@ -1674,7 +1673,7 @@ export default function App() {
                               weddingDate: e.target.value,
                             })
                           }
-                          className="w-full bg-transparent border-b border-[#242424]/25 focus:border-[#242424] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
+                          className="w-full bg-transparent border-b border-[#263B4A]/25 focus:border-[#263B4A] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
                         />
                         {formErrors.weddingDate && (
                           <p className="font-sans-editorial text-[11px] text-red-700 mt-1.5">
@@ -1687,7 +1686,7 @@ export default function App() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
                       {/* Event Type */}
                       <div>
-                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#454A3D] mb-2">
+                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#263B4A] mb-2">
                           Event Type
                         </label>
                         <select
@@ -1695,7 +1694,7 @@ export default function App() {
                           onChange={(e) =>
                             setFormData({ ...formData, eventType: e.target.value })
                           }
-                          className="w-full bg-transparent border-b border-[#242424]/25 focus:border-[#242424] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
+                          className="w-full bg-transparent border-b border-[#263B4A]/25 focus:border-[#263B4A] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
                         >
                           <option value="Mehndi">Mehndi</option>
                           <option value="Nikah">Nikah</option>
@@ -1707,7 +1706,7 @@ export default function App() {
 
                       {/* Estimated Guest Count */}
                       <div>
-                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#454A3D] mb-2">
+                        <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#263B4A] mb-2">
                           Estimated Guest Count *
                         </label>
                         <input
@@ -1720,7 +1719,7 @@ export default function App() {
                             })
                           }
                           placeholder="e.g. 250 – 350 Guests"
-                          className="w-full bg-transparent border-b border-[#242424]/25 focus:border-[#242424] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
+                          className="w-full bg-transparent border-b border-[#263B4A]/25 focus:border-[#263B4A] py-3 font-sans-editorial text-sm font-light outline-none transition-colors"
                         />
                         {formErrors.guestCount && (
                           <p className="font-sans-editorial text-[11px] text-red-700 mt-1.5">
@@ -1732,7 +1731,7 @@ export default function App() {
 
                     {/* Message */}
                     <div>
-                      <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#454A3D] mb-2">
+                      <label className="block font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#263B4A] mb-2">
                         Tell Us About Your Celebration
                       </label>
                       <textarea
@@ -1742,7 +1741,7 @@ export default function App() {
                           setFormData({ ...formData, message: e.target.value })
                         }
                         placeholder="Share your envisioned traditions, multi-day schedule, floral aesthetic, or any special requests..."
-                        className="w-full bg-transparent border-b border-[#242424]/25 focus:border-[#242424] py-3 font-sans-editorial text-sm font-light outline-none transition-colors resize-none"
+                        className="w-full bg-transparent border-b border-[#263B4A]/25 focus:border-[#263B4A] py-3 font-sans-editorial text-sm font-light outline-none transition-colors resize-none"
                       />
                     </div>
 
@@ -1750,7 +1749,7 @@ export default function App() {
                       <button
                         type="submit"
                         disabled={formStatus === 'submitting'}
-                        className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.26em] px-11 py-4 bg-[#454A3D] text-[#F8F5EF] hover:bg-[#242424] transition-all duration-500 disabled:opacity-60"
+                        className="w-full sm:w-auto font-sans-editorial text-[11px] uppercase tracking-[0.26em] px-11 py-4 bg-[#263B4A] text-[#F3EBDD] hover:bg-[#3A5062] transition-all duration-500 disabled:opacity-60"
                       >
                         {formStatus === 'submitting'
                           ? 'SENDING INQUIRY...'
@@ -1768,18 +1767,18 @@ export default function App() {
       {/* ====================================================================
           12. LUXURY FOOTER (Deep Olive / Charcoal & Warm Ivory)
          ==================================================================== */}
-      <footer className="bg-[#454A3D] text-[#F8F5EF] pt-20 pb-12 px-6 md:px-12">
+      <footer className="bg-[#263B4A] text-[#F3EBDD] pt-20 pb-12 px-6 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#F8F5EF]/15">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-[#F3EBDD]/15">
             {/* Brand Column */}
             <div className="md:col-span-5">
               <p className="font-serif-editorial text-2xl sm:text-3xl tracking-[0.22em] uppercase">
                 THE IVORY ESTATE
               </p>
-              <p className="font-sans-editorial text-[10px] tracking-[0.32em] uppercase text-[#C6A87C] mt-1.5 mb-6">
+              <p className="font-sans-editorial text-[10px] tracking-[0.32em] uppercase text-[#C6A66B] mt-1.5 mb-6">
                 Luxury Muslim &amp; South Asian Wedding Destination
               </p>
-              <p className="font-sans-editorial text-xs sm:text-sm font-light leading-[1.9] text-[#F8F5EF]/80 max-w-sm">
+              <p className="font-sans-editorial text-xs sm:text-sm font-light leading-[1.9] text-[#F3EBDD]/80 max-w-sm">
                 An architectural sanctuary dedicated to sacred Nikah vows, joyful
                 Mehndi nights, majestic Baraat processions, and candlelit Walima
                 banquets.
@@ -1788,7 +1787,7 @@ export default function App() {
 
             {/* Navigation Links */}
             <div className="md:col-span-3">
-              <p className="font-sans-editorial text-[10px] tracking-[0.28em] uppercase text-[#C6A87C] mb-5">
+              <p className="font-sans-editorial text-[10px] tracking-[0.28em] uppercase text-[#C6A66B] mb-5">
                 EXPLORE
               </p>
               <ul className="space-y-3.5">
@@ -1801,7 +1800,7 @@ export default function App() {
                   <li key={link.id}>
                     <button
                       onClick={() => scrollToSection(link.id)}
-                      className="font-sans-editorial text-xs uppercase tracking-[0.2em] text-[#F8F5EF]/85 hover:text-[#C6A87C] transition-colors"
+                      className="font-sans-editorial text-xs uppercase tracking-[0.2em] text-[#F3EBDD]/85 hover:text-[#C6A66B] transition-colors"
                     >
                       {link.label}
                     </button>
@@ -1812,10 +1811,10 @@ export default function App() {
 
             {/* Contact & Social */}
             <div className="md:col-span-4">
-              <p className="font-sans-editorial text-[10px] tracking-[0.28em] uppercase text-[#C6A87C] mb-5">
+              <p className="font-sans-editorial text-[10px] tracking-[0.28em] uppercase text-[#C6A66B] mb-5">
                 CONCIERGE &amp; SOCIAL
               </p>
-              <div className="space-y-2.5 font-sans-editorial text-xs sm:text-sm font-light text-[#F8F5EF]/85 mb-7">
+              <div className="space-y-2.5 font-sans-editorial text-xs sm:text-sm font-light text-[#F3EBDD]/85 mb-7">
                 <p>480 Cypress Ridge Road, Heritage Valley</p>
                 <p>+1 (555) 892-4410</p>
                 <p>celebrations@theivoryestate.com</p>
@@ -1829,7 +1828,7 @@ export default function App() {
                     scrollToSection('contact');
                   }}
                   aria-label="Instagram"
-                  className="p-2.5 border border-[#F8F5EF]/25 hover:border-[#C6A87C] hover:text-[#C6A87C] transition-colors"
+                  className="p-2.5 border border-[#F3EBDD]/25 hover:border-[#C6A66B] hover:text-[#C6A66B] transition-colors"
                 >
                   <span className="w-4 h-4 flex items-center justify-center text-[10px] font-bold">IG</span>
                 </a>
@@ -1840,7 +1839,7 @@ export default function App() {
                     scrollToSection('contact');
                   }}
                   aria-label="Pinterest"
-                  className="p-2.5 border border-[#F8F5EF]/25 hover:border-[#C6A87C] hover:text-[#C6A87C] transition-colors font-serif-editorial text-sm leading-none w-9 h-9 flex items-center justify-center"
+                  className="p-2.5 border border-[#F3EBDD]/25 hover:border-[#C6A66B] hover:text-[#C6A66B] transition-colors font-serif-editorial text-sm leading-none w-9 h-9 flex items-center justify-center"
                 >
                   P
                 </a>
@@ -1851,7 +1850,7 @@ export default function App() {
                     scrollToSection('contact');
                   }}
                   aria-label="Facebook"
-                  className="p-2.5 border border-[#F8F5EF]/25 hover:border-[#C6A87C] hover:text-[#C6A87C] transition-colors"
+                  className="p-2.5 border border-[#F3EBDD]/25 hover:border-[#C6A66B] hover:text-[#C6A66B] transition-colors"
                 >
                   <span className="w-4 h-4 flex items-center justify-center text-xs font-bold">f</span>
                 </a>
@@ -1859,7 +1858,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#F8F5EF]/60">
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans-editorial text-[10px] tracking-[0.24em] uppercase text-[#F3EBDD]/60">
             <p>© {new Date().getFullYear()} THE IVORY ESTATE. ALL RIGHTS RESERVED.</p>
             <p>CRAFTED FOR TIMELESS CELEBRATIONS</p>
           </div>
