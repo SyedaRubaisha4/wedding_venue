@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -22,6 +22,8 @@ import {
   Play,
   Maximize2,
 } from 'lucide-react';
+
+const VenueScene = lazy(() => import('./VenueScene'));
 
 /**
  * ============================================================================
@@ -361,6 +363,7 @@ const EditorialReveal: React.FC<{
 );
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeGalleryFilter, setActiveGalleryFilter] = useState<string>('All');
@@ -384,12 +387,36 @@ export default function App() {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'submitted'>('idle');
 
   const heroRef = useRef<HTMLDivElement>(null);
+  const heroPerspectiveRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
   const heroParallaxY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsLoading(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setIsLoading(false), 1500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    const cursor = cursorRef.current;
+    if (!cursor) return;
+    const moveCursor = (event: PointerEvent) => {
+      cursor.style.transform = `translate3d(${event.clientX - 10}px, ${event.clientY - 10}px, 0)`;
+      const interactive = (event.target as Element)?.closest('a, button, input, textarea, select');
+      cursor.classList.toggle('is-active', Boolean(interactive));
+    };
+    window.addEventListener('pointermove', moveCursor, { passive: true });
+    return () => window.removeEventListener('pointermove', moveCursor);
+  }, []);
 
   // Monitor scroll for sticky header transformation
   useEffect(() => {
@@ -488,6 +515,37 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F3EBDD] text-[#263B4A] selection:bg-[#C6A66B]/30 selection:text-[#263B4A] overflow-x-hidden">
+      <div ref={cursorRef} className="estate-cursor" aria-hidden="true" />
+      <AnimatePresence>
+        {isLoading && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[100] bg-[#263B4A] text-[#F3EBDD] flex items-center justify-center"
+          >
+            <div className="text-center px-6">
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8 }}
+                className="font-serif-editorial text-3xl sm:text-5xl tracking-[0.22em]"
+              >
+                THE IVORY ESTATE
+              </motion.p>
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+                className="h-px w-64 max-w-[70vw] mx-auto mt-8 origin-left bg-gradient-to-r from-transparent via-[#C6A66B] to-transparent"
+              />
+              <p className="font-sans-editorial text-[9px] tracking-[0.38em] uppercase text-[#F3EBDD]/60 mt-5">
+                Entering the Estate
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       {/* Google Fonts Import for Cormorant Garamond & Montserrat */}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap');
@@ -517,6 +575,28 @@ export default function App() {
         }
         .writing-vertical {
           writing-mode: vertical-rl;
+        }
+        .estate-cursor {
+          position: fixed;
+          left: 0;
+          top: 0;
+          width: 20px;
+          height: 20px;
+          border: 1px solid rgba(198, 166, 107, 0.9);
+          border-radius: 999px;
+          pointer-events: none;
+          z-index: 110;
+          transition: width 240ms ease, height 240ms ease, margin 240ms ease, background 240ms ease;
+          mix-blend-mode: difference;
+        }
+        .estate-cursor.is-active {
+          width: 38px;
+          height: 38px;
+          margin: -9px 0 0 -9px;
+          background: rgba(198, 166, 107, 0.18);
+        }
+        @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+          .estate-cursor { display: none; }
         }
         @media (max-width: 639px) {
           input,
@@ -566,7 +646,7 @@ export default function App() {
             className="text-left group focus:outline-none"
             aria-label="The Ivory Estate Home"
           >
-            <span className="mobile-brand-title font-serif-editorial text-xl sm:text-2xl md:text-[26px] tracking-[0.22em] font-normal block uppercase">
+            <span className="mobile-brand-title whitespace-nowrap font-serif-editorial text-xl sm:text-2xl md:text-[26px] tracking-[0.22em] font-normal block uppercase">
               THE IVORY ESTATE
             </span>
             <span
@@ -579,7 +659,7 @@ export default function App() {
           </button>
 
           {/* Center: Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-10">
+          <nav className="hidden xl:flex items-center space-x-10">
             {[
               { label: 'Weddings', id: 'weddings' },
               { label: 'Experiences', id: 'experiences' },
@@ -601,7 +681,7 @@ export default function App() {
           </nav>
 
           {/* Right: Contact & Enquire Now */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden xl:flex items-center space-x-8">
             <button
               onClick={() => scrollToSection('contact')}
               className="font-sans-editorial text-[11px] uppercase tracking-[0.22em] font-medium hover:opacity-75 transition-opacity"
@@ -623,7 +703,7 @@ export default function App() {
           {/* Mobile Hamburger Trigger */}
           <button
             onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden p-2 focus:outline-none"
+            className="xl:hidden p-2 focus:outline-none"
             aria-label="Open Navigation Menu"
           >
             <Menu className="w-6 h-6 stroke-[1.25]" />
@@ -704,12 +784,29 @@ export default function App() {
          ==================================================================== */}
       <section
         ref={heroRef}
+        onMouseMove={(event) => {
+          if (window.matchMedia('(pointer: coarse)').matches) return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          if (heroPerspectiveRef.current) {
+            heroPerspectiveRef.current.style.transform =
+              `perspective(1200px) rotateY(${x * 1.8}deg) rotateX(${y * -1.2}deg) scale(1.018)`;
+          }
+        }}
+        onMouseLeave={() => {
+          if (heroPerspectiveRef.current) {
+            heroPerspectiveRef.current.style.transform =
+              'perspective(1200px) rotateY(0deg) rotateX(0deg) scale(1)';
+          }
+        }}
         className="relative h-[100svh] min-h-[620px] w-full overflow-hidden flex items-center justify-center bg-[#263B4A]"
       >
         {/* Cinematic Video Background Layer (Autoplay, Muted, Loop, Object-Cover with Fallback) */}
         <motion.div
+          ref={heroPerspectiveRef}
           style={{ y: heroParallaxY }}
-          className="absolute inset-0 w-full h-full"
+          className="absolute inset-0 w-full h-full transition-transform duration-700 ease-out will-change-transform"
         >
           {!videoFailed ? (
             <video
@@ -893,6 +990,30 @@ export default function App() {
               </div>
             </EditorialReveal>
           </div>
+        </div>
+      </section>
+
+      {/* Immersive procedural architectural venue */}
+      <section className="relative h-[78svh] min-h-[620px] overflow-hidden bg-[#263B4A] text-[#F3EBDD]">
+        <div className="absolute inset-0 opacity-90">
+          <Suspense fallback={<div className="absolute inset-0 bg-[#263B4A]" />}>
+            <VenueScene />
+          </Suspense>
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#263B4A]/85 via-transparent to-[#263B4A]/35 pointer-events-none" />
+        <div className="relative z-10 h-full max-w-[1380px] mx-auto px-6 md:px-12 flex items-end pb-16 md:pb-20">
+          <EditorialReveal className="max-w-xl">
+            <p className="font-sans-editorial text-[10px] tracking-[0.34em] uppercase text-[#C6A66B] mb-4">
+              IMMERSIVE ESTATE STUDY
+            </p>
+            <h2 className="font-serif-editorial text-4xl sm:text-6xl font-light leading-[0.98] mb-5">
+              Architecture in quiet motion.
+            </h2>
+            <p className="font-sans-editorial text-sm leading-[1.8] text-[#F3EBDD]/75">
+              Move across the space to explore the pavilion. This scene is rendered live
+              in Three.js, with dimensional architecture, warm light, and atmospheric depth.
+            </p>
+          </EditorialReveal>
         </div>
       </section>
 
