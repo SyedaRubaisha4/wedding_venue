@@ -88,6 +88,21 @@ are disabled for coarse/touch input and reduced-motion preferences are respected
 - Mobile form fields become full-width and inputs avoid automatic zoom.
 - The hero and overlay remain usable at short mobile heights.
 
+## Component quality-control checklist
+
+- Header/navigation: dimensional floating surface, scroll transformation, desktop and mobile navigation, active hover states, and menu scroll lock reviewed.
+- Hero: cinematic media fallback, layered readability, responsive text hierarchy, pointer depth, and scroll cue reviewed.
+- Introduction: editorial image/text composition and reveal motion reviewed.
+- Procedural venue: lazy-loaded Three.js pavilion, pointer camera response, resize handling, resource cleanup, and WebGL fallback behavior reviewed.
+- Celebration chapters: real estate content preserved, detail modal, inquiry handoff, and responsive chapter layouts reviewed.
+- Gallery: filtering, keyboard and button lightbox navigation, Escape close behavior, lazy imagery, and dimensional hover treatment reviewed.
+- Experiences: editorial feature content, imagery, highlights, and dimensional presentation reviewed.
+- Testimonials: carousel transitions, direct selection, and readable editorial presentation reviewed.
+- Planning CTA: full-width cinematic close and responsive action behavior reviewed.
+- Inquiry form: fields, validation, submission state, and event prefill behavior reviewed.
+- Footer: estate/contact/social content and responsive closing layout reviewed.
+- Accessibility/performance: reduced-motion behavior, coarse-pointer behavior, keyboard lightbox controls, lazy imagery, and responsive overflow reviewed.
+
 ## Assets
 
 The implementation uses optimized local wedding imagery and local hero video under `public/`, with a poster/fallback image for video failures.
