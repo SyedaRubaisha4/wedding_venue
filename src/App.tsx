@@ -52,6 +52,61 @@ function SectionTitle({ eyebrow, children }: { eyebrow?: string; children: React
   return <div className="section-title">{eyebrow && <span>{eyebrow}</span>}<h2>{children}</h2></div>;
 }
 
+function CountUp({ to }: { to: number }) {
+  const [value, setValue] = useState(0);
+  const ref = React.useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    let frame = 0;
+    let started = false;
+    const animate = () => {
+      const start = performance.now();
+      const duration = 1400;
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        setValue(Math.round(to * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !started) {
+        started = true;
+        animate();
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [to]);
+
+  return <b ref={ref}>{value}+</b>;
+}
+
+function StoryDescription() {
+  const ref = React.useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        element.classList.add('is-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  return <p ref={ref} className="agency-story-description">Every celebration begins with a story. We listen, imagine and create a deeply personal experience for you and your guests.</p>;
+}
+
 function VenueDetail() {
   const [guests, setGuests] = useState(550);
   const [duration, setDuration] = useState(5);
@@ -79,6 +134,28 @@ function VenueDetail() {
     return () => window.removeEventListener('keydown', key);
   }, [lightbox]);
 
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      '.agency-page section:not(.agency-hero) > :is(h1,h2,h3,p,a,small,blockquote), .agency-gallery-grid img, .agency-real-grid img, .agency-inspiration-row article, .agency-feature-row article'
+    );
+    targets.forEach((target, index) => {
+      target.classList.add('agency-scroll-reveal');
+      target.style.setProperty('--agency-reveal-delay', `${Math.min(index % 5, 4) * 90}ms`);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('agency-scroll-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+    targets.forEach((target) => observer.observe(target));
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   const checkAvailability = () => setAvailability(date ? 'Live availability is not connected. Please contact the venue to confirm this date.' : 'Please select a date first.');
 
   return (
@@ -88,26 +165,33 @@ function VenueDetail() {
           <source src="/videos/hero.mp4" type="video/mp4" />
         </video>
         <div className="agency-hero-overlay" />
-        <div className="agency-nav"><a className="agency-brand" href="#/">Weddin<em>x</em></a><nav><a href="#services">Services</a><a href="#story">Our story</a><a href="#gallery">Gallery</a><a href="#plans">Plans</a></nav><a className="agency-contact" href="#inquiry">Get in touch</a></div>
+        <div className="agency-nav"><a className="agency-brand" href="#/">Weddin<em>x</em></a></div>
         <div className="agency-hero-grid">
-          <div className="agency-hero-copy"><small>EXPERIENCES · DESIGN · CELEBRATIONS</small><h1>WEDDING<br />MANAGEMENT</h1><p>Timeless celebrations, thoughtfully planned by our wedding specialists.</p><a href="#inquiry">Plan your wedding <span>↗</span></a></div>
-          <div className="agency-hero-images"><img src="/images/wedding-02.jfif" alt="Wedding couple" /><div><img src="/images/wedding-01.jfif" alt="Wedding celebration" /><div className="agency-stats"><b>250+</b><b>50+</b><b>120+</b><small>Weddings · Destinations · Experts</small></div></div></div>
+          <div className="agency-hero-copy">
+            <small>EXPERIENCES · DESIGN · CELEBRATIONS</small>
+            <h1 className="agency-morph-title" aria-label="Wedding Management">
+              <span className="agency-morph-shape" aria-hidden="true" />
+              <span className="agency-morph-line agency-morph-line-one">WEDDING</span>
+              <span className="agency-morph-line agency-morph-line-two">MANAGEMENT</span>
+            </h1>
+            <p>Timeless celebrations, thoughtfully planned by our wedding specialists.</p><a href="#inquiry">Plan your wedding <span>↗</span></a>
+          </div>
         </div>
       </section>
 
       <section className="agency-services" id="services">
-        <div className="agency-section-head"><h2>Full-Service Wedding<br />Management</h2><div className="agency-seal">WEDDING<br />AGENCY</div></div>
+        <div className="agency-section-head"><h2>Full-Service Wedding <span>Management</span></h2></div>
         <div className="agency-service-row">
           <div className="agency-service-track">
             {[0, 1].map((set) => (
               <div className="agency-service-set" key={set} aria-hidden={set === 1 ? true : undefined}>
                 {[
-            ['H', 'Venue Selection', 'Find the perfect setting'],
-            ['✦', 'Decor & Styling', 'Every detail considered'],
-            ['◇', 'Vendor Management', 'A trusted expert team'],
-            ['⌂', 'Destination Weddings', 'Celebrate anywhere'],
-            ['W', 'Wedding Experiences', 'Made uniquely yours'],
-                ].map(([icon,title,copy]) => <article key={`${set}-${title}`}><i>{icon}</i><h3>{title}</h3><p>{copy}</p><a href="#inquiry" tabIndex={set === 1 ? -1 : undefined}>Learn more ↗</a></article>)}
+            ['H', '💍', 'Venue Selection', 'Find the perfect setting', 'Explore spaces that reflect your celebration style.'],
+            ['✦', '💐', 'Decor & Styling', 'Every detail considered', 'Thoughtful florals, colors and finishing touches.'],
+            ['◇', '🤝', 'Vendor Management', 'A trusted expert team', 'We coordinate trusted professionals from start to finish.'],
+            ['⌂', '✈️', 'Destination Weddings', 'Celebrate anywhere', 'Beautiful celebrations planned across memorable places.'],
+            ['W', '🥂', 'Wedding Experiences', 'Made uniquely yours', 'Personal moments designed around your love story.'],
+                ].map(([icon,emoji,title,copy,description]) => <article key={`${set}-${title}`}><div className="agency-service-card-head"><i><small>{emoji}</small>{icon}</i><h3>{title}</h3></div><p>{copy}<br />{description}</p><a href="#inquiry" tabIndex={set === 1 ? -1 : undefined}>Learn more ↗</a></article>)}
               </div>
             ))}
           </div>
@@ -115,9 +199,17 @@ function VenueDetail() {
       </section>
 
       <section className="agency-story" id="story">
-        <div className="agency-story-title"><h2>Your Love Story,<br />Our Passion</h2><p>Every celebration begins with a story. We listen, imagine and create a deeply personal experience for you and your guests.</p></div>
-        <img src="/images/wedding-04.jfif" alt="Wedding reception" />
-        <div className="agency-story-stats"><div><b>250+</b><span>Elite weddings</span></div><div><b>50+</b><span>Venue partners</span></div><div><b>120+</b><span>Annual guests</span></div><div><b>520+</b><span>Happy couples</span></div></div>
+        <div className="agency-story-title"><h2>Your Love Story, Our Passion</h2></div>
+        <div className="agency-story-media">
+          <div className="agency-story-video-wrap">
+            <video className="agency-story-video" autoPlay muted loop playsInline preload="metadata" onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.75; }}>
+              <source src="/videos/story.mp4" type="video/mp4" />
+            </video>
+            <div className="agency-story-video-shade" />
+            <StoryDescription />
+          </div>
+        </div>
+        <div className="agency-story-stats"><div><CountUp to={250} /><span>Elite weddings</span></div><div><CountUp to={50} /><span>Venue partners</span></div><div><CountUp to={120} /><span>Annual guests</span></div><div><CountUp to={520} /><span>Happy couples</span></div></div>
       </section>
 
       <section className="agency-real">
@@ -131,19 +223,24 @@ function VenueDetail() {
       </section>
 
       <section className="agency-testimonial">
-        <img src="/images/wedding-08.jfif" alt="Newlyweds" />
-        <div><small>COUPLE STORIES</small><h2>Words from the<br />Heart</h2><blockquote>“Every detail felt effortless and beautifully ours.”</blockquote><p>Every moment was handled with care, creativity and genuine warmth.</p><b>Sarah &amp; Ayaan</b></div>
+        <div className="agency-testimonial-copy"><small>COUPLE STORIES</small><h2>Words from the<br />Heart</h2><blockquote>“Every detail felt effortless and beautifully ours.”</blockquote><p>Every moment was handled with care, creativity and genuine warmth.</p><b>Sarah &amp; Ayaan</b></div>
       </section>
 
       <section className="agency-features">
-        <img src="/images/wedding-10.jfif" alt="Wedding couple" />
-        <div className="agency-feature-row">
-          {[
-            ['01','Personal Wedding Planning','A thoughtful plan shaped around you'],
-            ['02','Budget Planning','Clear and considered investments'],
-            ['03','Coordination','Calm, seamless event delivery'],
-            ['04','Floral Experiences','Flowers that feel like art'],
-          ].map(([n,title,copy]) => <article key={n}><b>{n}</b><h3>{title}</h3><p>{copy}</p></article>)}
+        <img src="/images/wedding-07.jfif" alt="Elegant wedding reception" />
+        <div className="agency-feature-marquee">
+          <div className="agency-feature-track">
+            {[0,1].map(set => (
+              <div className="agency-feature-set" key={set} aria-hidden={set === 1 ? true : undefined}>
+                {[
+                  ['01','Personal Wedding Planning','A thoughtful plan shaped around you'],
+                  ['02','Budget Planning','Clear and considered investments'],
+                  ['03','Coordination','Calm, seamless event delivery'],
+                  ['04','Floral Experiences','Flowers that feel like art'],
+                ].map(([n,title,copy]) => <article key={`${set}-${n}`}><div className="agency-feature-card-heading"><b>{n}</b><h3>{title}</h3></div><p>{copy}</p></article>)}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -153,11 +250,11 @@ function VenueDetail() {
       </section>
 
       <section className="agency-inspiration">
-        <div className="agency-section-title"><h2>Wedding Wisdom &amp;<br />Inspiration</h2><a href="#journal">Explore journal ↗</a></div>
+        <div className="agency-section-title"><h2>Wedding Wisdom <span>&amp;</span> Inspiration</h2></div>
         <div className="agency-inspiration-row">
-          {[['wedding-11.jfif','Wedding planning','How to plan an unforgettable celebration'],['wedding-12.jfif','Style notes','How to choose your wedding look'],['wedding-13.jfif','Celebrations','Creating meaningful moments']].map(([img,title,copy]) => <article key={title}><img src={`/images/${img}`} alt={title} /><small>{title}</small><h3>{copy}</h3></article>)}
+          {[['wedding-11.jfif','Wedding planning','How to plan an unforgettable celebration'],['wedding-14.jfif','Style notes','How to choose your wedding look'],['wedding-13.jfif','Celebrations','Creating meaningful moments']].map(([img,title,copy]) => <article key={title}><img src={`/images/${img}`} alt={title} /><small>{title}</small><h3>{copy}</h3></article>)}
         </div>
-        <div className="agency-inquiry" id="inquiry"><h2>Book a consultation with our team</h2><a href="mailto:info@weddinx.com">Make an inquiry ↗</a></div>
+        <div className="agency-inquiry" id="inquiry"><div><small>LET'S CREATE SOMETHING BEAUTIFUL</small><h2>Book a consultation with our team</h2></div><a href="mailto:info@weddinx.com">Make an inquiry <span>↗</span></a></div>
       </section>
 
       <div className="venue-detail-legacy">
@@ -360,23 +457,22 @@ function VenueDetail() {
 }
 
 function GenericPage({ type }: { type: string }) {
+  if (type === '/contact') {
+    return <main className="generic-page utility-page"><div className="utility-hero"><span>Wedding Wala</span><h1>Contact</h1><p>Tell us how we can help with your venue search or wedding plans.</p></div><form className="utility-form" onSubmit={e => e.preventDefault()}><label>Name<input required /></label><label>Email<input type="email" required /></label><label>Message<textarea rows={5} required /></label><button type="submit">Send message</button></form></main>;
+  }
+  if (type === '/complaints') {
+    return <main className="generic-page utility-page"><div className="utility-hero"><span>Wedding Wala</span><h1>Complaints</h1><p>Share an issue with a listing or service. Our team will review it and respond.</p></div><form className="utility-form" onSubmit={e => e.preventDefault()}><label>Name<input required /></label><label>Email<input type="email" required /></label><label>Complaint details<textarea rows={5} required /></label><button type="submit">Submit complaint</button></form></main>;
+  }
+  if (type === '/how-it-works') {
+    return <main className="generic-page utility-page"><div className="utility-hero"><span>Wedding Wala</span><h1>How it works</h1><p>Find, compare and enquire about wedding venues in three simple steps.</p></div><div className="utility-steps">{[['1','Discover','Browse venues and shortlist spaces that suit your date, guest count and style.'],['2','Compare','Review capacity, locations, menus and estimated costs side by side.'],['3','Connect','Contact the venue directly and confirm availability and final terms.']].map(([n,title,copy]) => <article key={n}><b>{n}</b><h2>{title}</h2><p>{copy}</p></article>)}</div></main>;
+  }
   const title = type === '/' ? 'Wedding venues' : type.replaceAll('-', ' ').replace(/^\//, '');
-  return <main className="generic-page"><div><span>Wedding Wala</span><h1>{title.replace(/\b\w/g, c => c.toUpperCase())}</h1><p>{type === '/venue/viva-la-vida' ? 'Venue detail unavailable.' : 'Explore this area of Wedding Wala. Live listings and vendor information should be supplied or connected before publication.'}</p></div></main>;
+  return <main className="generic-page"><div><span>Wedding Wala</span><h1>{title.replace(/\b\w/g, c => c.toUpperCase())}</h1><p>Explore this area of Wedding Wala. Live listings and vendor information should be supplied or connected before publication.</p></div></main>;
 }
 
 function Footer() {
-  const columns: [string, string[]][] = [
-    ['Shaadi Tools & Planning', ['All 14 Planning Tools','Budget Calculator (PKR)','12-Month Checklist','Guest List & Seating','Day-of Event Timeline','Marquee Hidden Cost & AC','Degh & Catering Portions','Haq Mehr & Gold Rate','One-Dish Law Checker','Stage & Decor Cost','Wedding Car Rental','Nikkah Nama & NADRA']],
-    ['Wedding Guides', ['Wedding guides','Browse by city','Real weddings']],
-    ['For Vendors', ['List your business','Pricing & plans','Register your business','Vendor guide','Success stories','Join our team']],
-    ['Company & Policies', ['About us','How we verify vendors','Editorial & pricing policy','Our services','Payments & security']],
-  ];
   return <footer>
-    <div className="footer-main"><div className="footer-brand"><h2>Wedding Wala</h2><p>Where every love story finds its perfect setting. From the first mehndi to the final rukhsati, we're here for every detail.</p><div><b>3,000+</b><span> listings</span><b>90+</b><span> cities</span></div></div>{columns.map(([title, items]) => <div key={title}><h3>{title}</h3>{items.map(i => <a href="#/" key={i}>{i}</a>)}</div>)}</div>
-    <div className="footer-links"><div><h3>Policies</h3>{['Terms of service','Privacy policy','Refund policy','Cancellation policy','Service delivery','Cookie policy','Acceptable use','AML policy','Disclaimer','Complaints'].map(i => <a href="#/" key={i}>{i}</a>)}</div><div><h3>Reach Us</h3><a href="mailto:info@weddingwala.pk">info@weddingwala.pk</a><a href="tel:+923274811220">+92 327 4811220</a><p>Office 30-31/M, Memoona Centre<br/>Farid Court Road (near Jain Mandir)<br/>Lahore, Punjab, Pakistan</p><p>Monday–Saturday, 9:00 AM – 6:00 PM (PKT).</p></div></div>
-    <div className="footer-bottom"><div><h3>Wedding Vendors</h3>{['Wedding Venues','Wedding Photographers','Wedding Planners','Caterers','Wedding Decorators','Mehndi Artists','Bridal Makeup Artists','Bridal Wear','Wedding Cars','Wedding Stationery','Wedding DJs','Mithai & Sweets','Nikah Khwans','Generator Rentals','Wedding Cake Designers'].map(i => <a href="#/" key={i}>{i}</a>)}</div><div><h3>Popular Cities</h3>{['Karachi','Lahore','Faisalabad','Islamabad','Rawalpindi','Peshawar','Hyderabad','Sialkot','Gujranwala','Multan','Bahawalpur','Quetta'].map(i => <a href="#/" key={i}>{i}</a>)}</div><div><h3>Popular Guides</h3>{['Wedding cost in Pakistan','Wedding cost in Lahore','Bridal dress guide','Bridal mehndi designs','Wedding decor ideas','Bridal makeup looks','How to plan a wedding','Wedding checklist & timeline'].map(i => <a href="#/" key={i}>{i}</a>)}</div></div>
-    <div className="marketplace">Payment Methods: JazzCash · Easypaisa · Bank transfer<br/>Wedding Wala is a marketplace. Wedding services are delivered by independent vendors, and you pay them directly. Wedding Wala never takes or holds your money and adds nothing to the vendor's price — we earn from the subscription vendors pay to use the platform.</div>
-    <div className="copyright">© 2026 Wedding Wala · Crafted for Pakistani couples. <a href="#/contact">Contact</a> · <a href="#/">Complaints</a> · <a href="#/">How it works</a></div>
+    <h2 className="footer-only-brand">Weddinx</h2>
   </footer>;
 }
 
