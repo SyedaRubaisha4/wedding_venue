@@ -209,7 +209,6 @@ function ClientTestimonials() {
             <div className="testimonial-marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
               {testimonials.map(testimonial => (
                 <motion.article key={`${copy}-${testimonial.name}`} initial={{opacity:0,y:20}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.72}}>
-                  <div className="testimonial-image"><img src={testimonial.image} alt="" loading="lazy" /><span aria-hidden="true">“</span></div>
                   <div className="testimonial-copy"><div className="testimonial-rating"><span aria-label="5 out of 5 stars">★★★★★</span><b>{testimonial.rating} / 5</b></div><blockquote>“{testimonial.quote}”</blockquote><div className="testimonial-client"><h3>{testimonial.name}</h3><p>{testimonial.function} · {testimonial.location}</p></div></div>
                 </motion.article>
               ))}
